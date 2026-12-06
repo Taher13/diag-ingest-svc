@@ -1,0 +1,16 @@
+{
+  "repo_notes": [
+    {
+      "content": "Fictional demo service (synthetic data, WMI ZZZ VINs). diag-ingest-svc ingests YAML diagnostic capture manifests from the vehicle telematics unit (app/manifest.py), stores them in SQLite (app/db.py), and serves raw diagnostic logs from var/logs/<VIN>/ (app/logs.py). Owned by Vehicle Diagnostics (#vehicle-diagnostics). Python 3.11 + FastAPI. Fleet inventory and the remediation process live in the Taher13/security-remediation control repo."
+    }
+  ],
+  "pages": [
+    {
+      "title": "What this service does and who calls it",
+      "purpose": "Explain the capture manifest format and validation, credential redaction, the DTC catalogue, every endpoint, where data and logs live, and which clients call it (vehicle telematics uploader, diagnostics engineers, service-portal-bff), so a reviewer unfamiliar with the repo can judge a change.",
+      "page_notes": [
+        {"content": "Callers (fictional): the telematics unit uploads capture manifests; diagnostics engineers and service-portal-bff read captures, DTC descriptions and diagnostic logs."}
+      ]
+    }
+  ]
+}
