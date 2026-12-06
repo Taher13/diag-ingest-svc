@@ -1,0 +1,8 @@
+vin: ZZZEV1A27RA000101
+ecu: BMS
+captured_at: "2026-11-27T21:03:44Z"
+dtcs: [P0A80, P0AA6]
+signals:
+  pack_voltage_v: 398.2
+  cell_delta_mv: 41
+  coolant_temp_c: 31

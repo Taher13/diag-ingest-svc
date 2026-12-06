@@ -1,0 +1,12 @@
+vin: ZZZEV1A29RA000102
+ecu: TCU
+captured_at: "2026-11-28T06:14:09Z"
+dtcs: [U0100]
+signals:
+  lte_rssi_dbm: -87
+  bus_load_pct: 41
+  uploader:
+    region: us-west-2
+    bucket: diag-captures-staging
+    access_key_id: AKIAIOSFODNN7EXAMPLE
+    secret_access_key: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY

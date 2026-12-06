@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: make lint PYTHON=python3
+      - run: make test PYTHON=python3
+      - run: docker build -t diag-ingest-svc:ci .
+
+  sec-evidence:
+    if: github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'security-fix')
+    uses: Taher13/security-remediation/.github/workflows/sec-evidence.yml@main
+    with:
+      language: python
+    permissions:
+      contents: read
+      pull-requests: write

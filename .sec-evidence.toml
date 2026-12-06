@@ -1,0 +1,8 @@
+language = "python"
+setup = "python3 -m venv .venv && .venv/bin/pip install -q -r requirements-dev.txt"
+security_dir = "tests/security"
+characterization_dir = "tests/characterization"
+target_style = "files"
+security_cmd = ".venv/bin/pytest -q -p no:cacheprovider {targets}"
+characterization_cmd = ".venv/bin/pytest -q -p no:cacheprovider tests/characterization"
+full_test_cmd = ".venv/bin/pytest -q -p no:cacheprovider"
