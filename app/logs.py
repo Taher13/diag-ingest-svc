@@ -19,7 +19,13 @@ def list_logs(vin: str):
 
 @router.get("/v1/vehicles/{vin}/logs/{name:path}")
 def get_log(vin: str, name: str):
-    path = os.path.join(config.LOG_DIR, vin, name)
-    if not os.path.isfile(path):
+    root = os.path.realpath(config.LOG_DIR)
+    vehicle_dir = os.path.realpath(os.path.join(root, vin))
+    path = os.path.realpath(os.path.join(vehicle_dir, name))
+    if (
+        os.path.dirname(vehicle_dir) != root
+        or os.path.commonpath([vehicle_dir, path]) != vehicle_dir
+        or not os.path.isfile(path)
+    ):
         raise HTTPException(status_code=404, detail="log not found")
     return FileResponse(path, media_type="text/plain; charset=utf-8", filename=os.path.basename(path))
